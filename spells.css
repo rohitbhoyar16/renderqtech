@@ -1,0 +1,322 @@
+/* =========================================================
+   RenderQ Tech — wand, spells & pointer lighting
+   Ported from renderqmedia.com. spells.js feeds CSS variables
+   (--mx/--my globally, --x/--y per element, --power for Lumos/Nox).
+   ========================================================= */
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+body.has-wand, body.has-wand a, body.has-wand button, body.has-wand select, body.has-wand label, body.has-wand input, body.has-wand textarea { cursor: none; }
+/* ---------- Global light layers ---------- */
+#dust, #sparks { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+#dust { z-index: 0; }
+#sparks { z-index: 290; }
+.spotlight {
+  position: fixed; inset: 0; pointer-events: none; z-index: 1;
+  background:
+    radial-gradient(calc(600px * (1 + var(--maxima, 0) * 1.5)) circle at var(--mx) var(--my), rgba(var(--light), var(--spot-a)), transparent 60%),
+    radial-gradient(calc(160px * (1 + var(--maxima, 0) * 2)) circle at var(--mx) var(--my), rgba(var(--light), calc(var(--spot-a) * .8)), transparent 70%);
+  mix-blend-mode: var(--spot-blend);
+  opacity: var(--power);
+}
+.spotlight::after {
+  content: ""; position: absolute; inset: 0;
+  background-image:
+    linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 64px 64px;
+  -webkit-mask-image: radial-gradient(380px circle at var(--mx) var(--my), #000 0%, transparent 70%);
+          mask-image: radial-gradient(380px circle at var(--mx) var(--my), #000 0%, transparent 70%);
+}
+.grain {
+  position: fixed; inset: -50%; pointer-events: none; z-index: 60; opacity: var(--grain); mix-blend-mode: var(--grain-blend);
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  animation: grain 1s steps(6) infinite;
+}
+@keyframes grain {
+  0% { transform: translate(0, 0); } 20% { transform: translate(-3%, 2%); }
+  40% { transform: translate(2%, -3%); } 60% { transform: translate(-2%, -1%); }
+  80% { transform: translate(3%, 3%); } 100% { transform: translate(0, 0); }
+}
+main, footer.footer { position: relative; z-index: 2; }
+/* ---------- Wand cursor ---------- */
+.wand {
+  position: fixed; top: 0; left: 0; z-index: 300; pointer-events: none;
+  width: 84px; height: 84px; margin: -6px 0 0 -6px;   /* tip (6,6) lands on the pointer */
+  transform-origin: 6px 6px;
+  opacity: 0; transition: opacity .25s;
+  will-change: transform;
+}
+body.has-wand .wand { opacity: 1; }
+body.has-wand.wand-away .wand { opacity: 0; }
+.wand__svg { width: 100%; height: 100%; overflow: visible; filter: drop-shadow(2px 4px 4px rgba(0, 0, 0, .35)); }
+.w-hi { stop-color: var(--wand-hi); } .w-wood { stop-color: var(--wand-wood); } .w-handle { stop-color: var(--wand-handle); }
+.w-handle-fill { fill: var(--wand-handle); } .w-ring { fill: var(--wand-ring); }
+.wand__tip {
+  position: absolute; left: 6px; top: 6px; width: 16px; height: 16px; margin: -8px 0 0 -8px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(var(--tip-rgb), 1) 0 18%, rgba(var(--light), .7) 40%, transparent 70%);
+  opacity: calc(.18 + var(--power) * .82);
+  transform: scale(calc(.45 + var(--power) * .85));
+  box-shadow: 0 0 calc(var(--power) * 26px) calc(var(--power) * 8px) rgba(var(--light), .55);
+}
+.wand.is-hover .wand__tip { transform: scale(calc(.7 + var(--power) * 1.1)); }
+.wand__label {
+  position: absolute; left: 22px; top: -30px; padding: 6px 12px; border-radius: 999px; white-space: nowrap;
+  font: 600 11px/1 var(--font-body); letter-spacing: .1em; text-transform: uppercase;
+  background: var(--btn-bg); color: var(--btn-fg);
+  opacity: 0; transform: translateY(6px) scale(.9); transition: opacity .2s, transform .3s var(--ease);
+}
+.wand.is-label .wand__label { opacity: 1; transform: none; }
+
+/* spell text that floats up from the wand tip */
+.spell-pop {
+  position: fixed; z-index: 301; pointer-events: none; white-space: nowrap;
+  font: italic 800 clamp(22px, 3vw, 34px)/1 var(--font-display); letter-spacing: -.01em;
+  color: rgb(var(--light)); text-shadow: 0 0 18px rgba(var(--light), .8);
+  transform: translate(-50%, -100%); animation: spellPop 1.4s var(--ease) forwards;
+}
+@keyframes spellPop {
+  0% { opacity: 0; transform: translate(-50%, -60%) scale(.6); }
+  20% { opacity: 1; transform: translate(-50%, -110%) scale(1.05); }
+  100% { opacity: 0; transform: translate(-50%, -220%) scale(1); }
+}
+
+/* click ripple */
+.ripple {
+  position: fixed; pointer-events: none; z-index: 299; border-radius: 50%;
+  width: 10px; height: 10px; margin: -5px 0 0 -5px;
+  border: 1px solid rgba(var(--light), .9);
+  animation: ripple .8s var(--ease) forwards;
+}
+.ripple--big { border-width: 2px; animation-duration: 1.2s; }
+@keyframes ripple { to { transform: scale(18); opacity: 0; } }
+.ripple--big { animation-name: rippleBig; }
+@keyframes rippleBig { to { transform: scale(60); opacity: 0; } }
+
+/* ---------- Spell dock ---------- */
+.dock {
+  position: fixed; left: 20px; bottom: 20px; z-index: 70; display: flex; gap: 8px;
+  opacity: 0; transform: translateY(20px); transition: opacity .6s var(--ease) .8s, transform .6s var(--ease) .8s;
+}
+.is-loaded .dock { opacity: 1; transform: none; }
+.dock__btn {
+  display: inline-flex; align-items: center; gap: 10px; height: 46px; padding: 0 16px; border-radius: 999px;
+  background: var(--nav-bg); border: 1px solid var(--line-2); color: var(--text);
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  font-size: 13px; font-weight: 600; transition: border-color .3s, box-shadow .3s, background .3s;
+}
+.dock__btn:hover { border-color: rgba(var(--light), .8); }
+.dock__btn svg { width: 18px; height: 18px; }
+.dock__orb {
+  width: 12px; height: 12px; border-radius: 50%;
+  background: rgba(var(--light), calc(.25 + var(--power) * .75));
+  box-shadow: 0 0 calc(var(--power) * 14px) calc(var(--power) * 3px) rgba(var(--light), .8);
+}
+.dock__spell { font-family: var(--font-display); font-style: italic; letter-spacing: .01em; }
+.dock__spell[aria-pressed="false"] { animation: beckon 2.6s ease-in-out 2s infinite; }
+@keyframes beckon { 50% { box-shadow: 0 0 0 6px rgba(var(--light), .15), 0 0 30px rgba(var(--light), .35); } }
+.dock__mic[aria-pressed="true"] { border-color: #ff3b3b; }
+.dock__mic[aria-pressed="true"] svg { color: #ff3b3b; animation: blink 1.2s infinite; }
+.dock__book[aria-expanded="true"] { border-color: rgb(var(--light)); box-shadow: 0 0 24px rgba(var(--light), .35); }
+.eq { display: flex; align-items: flex-end; gap: 2px; height: 14px; }
+.dock__music[aria-pressed="false"] .eq i { height: 2px; }
+.eq i { width: 3px; height: 4px; border-radius: 1px; background: currentColor; opacity: .6; }
+.dock__music[aria-pressed="true"] .eq i { opacity: 1; animation: eq 1s ease-in-out infinite; background: rgb(var(--light)); }
+.dock__music[aria-pressed="true"] .eq i:nth-child(2) { animation-delay: -.3s; }
+.dock__music[aria-pressed="true"] .eq i:nth-child(3) { animation-delay: -.6s; }
+.dock__music[aria-pressed="true"] .eq i:nth-child(4) { animation-delay: -.15s; }
+@keyframes eq { 0%, 100% { height: 4px; } 50% { height: 14px; } }
+
+/* ---------- Spellbook ---------- */
+.spellbook {
+  position: fixed; left: 20px; bottom: 78px; z-index: 72; width: min(400px, calc(100vw - 24px));
+  max-height: min(70vh, 620px); display: flex; flex-direction: column; overflow: hidden;
+  border-radius: 22px; border: 1px solid var(--line-2);
+  background: var(--surface); color: var(--text);
+  box-shadow: 0 30px 80px -20px rgba(0, 0, 0, .5), 0 0 0 1px rgba(var(--accent-rgb), .08);
+  transform-origin: 20px 100%; animation: bookIn .45s var(--ease);
+}
+.spellbook[hidden] { display: none; }
+@keyframes bookIn { from { opacity: 0; transform: translateY(14px) scale(.96); } }
+.spellbook__head {
+  display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; padding: 20px 20px 16px;
+  border-bottom: 1px solid var(--line);
+  background: radial-gradient(300px 120px at 0 0, rgba(var(--accent-rgb), .18), transparent 70%);
+}
+.spellbook__head h2 { font: 800 24px/1 var(--font-display); letter-spacing: -.02em; margin: 0 0 6px; }
+.spellbook__head p { margin: 0; font-size: 13px; color: var(--muted); line-height: 1.45; }
+.spellbook__close { width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--line-2); flex: none; font-size: 13px; }
+.spellbook__close:hover { background: var(--text); color: var(--bg); }
+.spellbook__list { list-style: none; margin: 0; padding: 8px; overflow-y: auto; overscroll-behavior: contain; }
+.spell {
+  width: 100%; text-align: left; display: grid; grid-template-columns: 34px 1fr; gap: 2px 12px; align-items: center;
+  padding: 11px 12px; border-radius: 14px; transition: background .25s;
+}
+.spell:hover, .spell:focus-visible { background: rgba(var(--accent-rgb), .1); outline: none; }
+.spell__icon { grid-row: span 2; width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; font-size: 17px; background: var(--chip); border: 1px solid var(--line); }
+.spell__name { font: italic 700 16px/1.2 var(--font-display); color: var(--accent-2); }
+.spell__desc { font-size: 13px; color: var(--muted); line-height: 1.35; }
+.spell.is-cast .spell__icon { animation: castPulse .7s var(--ease); }
+@keyframes castPulse { 50% { transform: scale(1.25); box-shadow: 0 0 20px rgba(var(--accent-rgb), .6); } }
+
+/* ---------- Spell effects ---------- */
+.veil {
+  position: fixed; inset: 0; z-index: 285; pointer-events: none; opacity: 0; transition: opacity .8s var(--ease);
+  background: radial-gradient(ellipse at center, rgba(4, 10, 34, .35), rgba(1, 4, 20, .82));
+}
+.veil.is-on { opacity: 1; }
+.flash {
+  position: fixed; inset: 0; z-index: 286; pointer-events: none; opacity: 0;
+  background: radial-gradient(circle at var(--mx) var(--my), #fff, rgba(var(--light), .85) 30%, rgba(var(--light), .25) 70%);
+}
+.flash.is-on { animation: flash 1.3s var(--ease) forwards; }
+@keyframes flash { 0% { opacity: 0; } 12% { opacity: .95; } 100% { opacity: 0; } }
+
+/* Wingardium Leviosa: things float up, sway, and settle back down */
+body.leviosa .lv { animation: levitate var(--lv-dur, 4.4s) cubic-bezier(.45, 0, .55, 1) var(--lv-d, 0s) both; }
+@keyframes levitate {
+  0% { translate: 0 0; rotate: 0deg; }
+  22% { translate: 0 var(--lv-h, -40px); rotate: var(--lv-r, 2deg); }
+  50% { translate: 0 calc(var(--lv-h, -40px) * .7); rotate: calc(var(--lv-r, 2deg) * -1); }
+  78% { translate: 0 var(--lv-h, -40px); rotate: var(--lv-r, 2deg); }
+  100% { translate: 0 0; rotate: 0deg; }
+}
+
+/* Revelio: the page shows its hidden "render wireframe" */
+body.revelio main :is(section, article, figure, h1, h2, h3, p, a, button, li, img, form, label, .frame) {
+  outline: 1px dashed rgba(var(--light), .6); outline-offset: -1px;
+}
+body.revelio main img { filter: grayscale(1) contrast(1.5) brightness(1.15) !important; }
+body.revelio main { animation: revelioTint 3.6s ease-in-out; }
+@keyframes revelioTint { 10%, 85% { filter: hue-rotate(0deg) saturate(.6); } }
+.scanline {
+  position: fixed; left: 0; right: 0; top: 0; height: 2px; z-index: 289; pointer-events: none;
+  background: rgb(var(--light)); box-shadow: 0 0 24px 6px rgba(var(--light), .7);
+  animation: scan 1.6s cubic-bezier(.6, 0, .4, 1) 2 alternate forwards;
+}
+@keyframes scan { from { transform: translateY(0); } to { transform: translateY(100vh); } }
+
+/* Obliviate: the page forgets itself, then comes back at the top */
+body.obliviate :is(main, .footer, .nav) { animation: obliviate 2.2s var(--ease); }
+@keyframes obliviate {
+  0% { filter: none; opacity: 1; }
+  40%, 55% { filter: blur(16px) grayscale(1); opacity: .15; }
+  100% { filter: none; opacity: 1; }
+}
+
+/* Accio: the summoned heading glows as it arrives */
+.summoned { animation: summoned 1.6s var(--ease); }
+@keyframes summoned {
+  0% { text-shadow: none; transform: scale(1); }
+  30% { text-shadow: 0 0 40px rgba(var(--light), .9); transform: scale(1.05); }
+  100% { text-shadow: none; transform: scale(1); }
+}
+
+.toast {
+  position: fixed; left: 50%; bottom: 84px; z-index: 80; max-width: calc(100vw - 32px);
+  padding: 12px 18px; border-radius: 14px; font-size: 14px; text-align: center;
+  background: var(--btn-bg); color: var(--btn-fg);
+  transform: translate(-50%, 20px); opacity: 0; pointer-events: none; transition: opacity .35s, transform .35s var(--ease);
+}
+.toast.is-on { opacity: 1; transform: translate(-50%, 0); }
+
+/* ---------- Pointer-reactive cards (no background override) ---------- */
+.light-card {
+  --x: 50%; --y: 50%; --rx: 0deg; --ry: 0deg; --glow: 0;
+  position: relative; isolation: isolate;
+  transform: perspective(1000px) rotateX(var(--rx)) rotateY(var(--ry));
+  transition: transform .5s var(--ease), border-color .4s;
+}
+.light-card.is-tilting { transition: transform .08s linear, border-color .4s; }
+.light-card::before {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; z-index: -1; pointer-events: none;
+  background: radial-gradient(500px circle at var(--x) var(--y), rgba(var(--light), .16), transparent 45%);
+  opacity: var(--glow); transition: opacity .4s;
+}
+.light-card::after {
+  content: ""; position: absolute; inset: -1px; border-radius: inherit; pointer-events: none; padding: 1px;
+  background: radial-gradient(300px circle at var(--x) var(--y), rgba(var(--light), .95), var(--line-2) 40%, transparent 70%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude;
+  opacity: var(--glow); transition: opacity .4s;
+}
+.light-card .sheen { position: absolute; inset: 0; border-radius: inherit; pointer-events: none; overflow: hidden; z-index: 3; }
+.light-card .sheen::before {
+  content: ""; position: absolute; width: 60%; height: 200%; top: -50%; left: -80%;
+  background: linear-gradient(105deg, transparent 30%, rgba(255, 255, 255, .12) 50%, transparent 70%);
+  transform: skewX(-15deg);
+}
+.light-card:hover .sheen::before { left: 130%; transition: left .9s var(--ease); }
+
+/* Buttons: a hot spot follows the pointer */
+.btn { --bx: 50%; --by: 50%; position: relative; overflow: hidden; isolation: isolate; will-change: transform; }
+.btn::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: radial-gradient(120px circle at var(--bx) var(--by), #fff, var(--org) 45%, transparent 75%);
+  opacity: 0; transition: opacity .3s;
+}
+.btn:hover::before { opacity: 1; }
+.btn:hover { color: #0a0a0a; box-shadow: 0 10px 40px -8px rgba(255, 90, 31, .6); }
+
+/* ---------- 3D Patronus + Avada Kedavra layers ---------- */
+#patronusCanvas, #burn { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+#patronusCanvas { z-index: 289; filter: drop-shadow(0 0 10px rgba(160, 205, 255, .95)) drop-shadow(0 0 28px rgba(120, 170, 255, .6)); }
+#burn { z-index: 288; transition: opacity .9s ease; filter: blur(1.5px); }
+
+/* elements react to the Patronus: stepped on → pressed down, flown past → gust */
+.stomped { translate: 0 var(--press, 10px) !important; transition: translate .12s ease-out !important; }
+.unstomp { transition: translate .7s cubic-bezier(.34, 1.8, .5, 1) !important; }
+.gust { animation: gust .9s cubic-bezier(.3, 1.6, .5, 1); }
+@keyframes gust { 30% { rotate: var(--gust, 2deg); translate: calc(var(--gust-x, 6px)) -4px; } 100% { rotate: 0deg; translate: 0 0; } }
+
+/* Avada Kedavra screen shake */
+body.quake :is(main, .nav, .footer) { animation: quake .6s cubic-bezier(.36, .07, .19, .97) both; }
+@keyframes quake {
+  10%, 90% { transform: translate(-3px, 2px); } 20%, 80% { transform: translate(6px, -4px); }
+  30%, 50%, 70% { transform: translate(-10px, 6px) rotate(-.4deg); } 40%, 60% { transform: translate(10px, -6px) rotate(.4deg); }
+}
+body.avada-tint :is(main, .nav, .footer) { filter: saturate(.4) brightness(1.1) sepia(.3) hue-rotate(60deg); transition: filter .2s; }
+@keyframes blink { 50% { opacity: .2; } }
+.tc-reset { animation: tcReset .8s var(--ease); }
+@keyframes tcReset { 0%, 40% { color: rgb(var(--light)); text-shadow: 0 0 12px rgba(var(--light), .9); } }
+.dock__text.swap { animation: swapIn .45s var(--ease); }
+@keyframes swapIn { from { opacity: 0; transform: translateY(8px); } }
+
+/* Live caption of what the microphone heard */
+.voice-cap {
+  position: fixed; left: 20px; bottom: 78px; z-index: 71; max-width: min(420px, calc(100vw - 40px));
+  display: flex; align-items: center; gap: 8px; padding: 9px 14px; border-radius: 14px;
+  font-size: 13px; line-height: 1.35; color: var(--text); background: var(--nav-bg);
+  border: 1px solid var(--line-2); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  opacity: 0; transform: translateY(8px); pointer-events: none; transition: opacity .3s, transform .3s var(--ease);
+}
+.voice-cap.is-on { opacity: 1; transform: none; }
+.voice-cap b { color: rgb(var(--light)); font-family: var(--font-display); font-style: italic; }
+.voice-cap__dot { width: 8px; height: 8px; border-radius: 50%; background: #ff3b3b; box-shadow: 0 0 8px #ff3b3b; animation: blink 1.2s infinite; flex: none; }
+.voice-cap__miss { color: var(--dim); }
+.spellbook:not([hidden]) ~ .voice-cap { display: none; }
+
+/* Alohomora: the unlocked project card */
+.card.unlocked { animation: unlocked 1.8s var(--ease); }
+@keyframes unlocked { 0% { box-shadow: 0 0 0 0 rgba(var(--light), .9); } 30% { box-shadow: 0 0 0 10px rgba(var(--light), .45), 0 0 80px rgba(var(--light), .6); } 100% { box-shadow: 0 0 0 0 transparent; } }
+
+/* Theme toggle in the nav */
+.theme-toggle { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; border: 1.5px solid var(--line-2); background: none; color: var(--ink); cursor: pointer; }
+.theme-toggle svg { width: 20px; height: 20px; }
+.theme-toggle .sun { display: none; }
+:root[data-theme="light"] .theme-toggle .sun { display: block; }
+:root[data-theme="light"] .theme-toggle .moon { display: none; }
+
+@media (max-width: 1000px) {
+  .dock__mic .dock__text, .dock__book .dock__text, .dock__music .dock__text { display: none; }
+  .dock__mic, .dock__book, .dock__music { width: 46px; padding: 0; justify-content: center; }
+}
+@media (max-width: 600px) {
+  .dock { left: 12px; bottom: 12px; gap: 6px; }
+  .dock__btn { height: 42px; padding: 0 13px; font-size: 12px; }
+  .dock__mic, .dock__book, .dock__music { width: 42px; padding: 0; justify-content: center; }
+  .spellbook { left: 12px; bottom: 64px; }
+  .voice-cap { left: 12px; bottom: 64px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001s !important; animation-iteration-count: 1 !important; transition-duration: .001s !important; }
+  .grain { display: none; }
+}:where(.spellbook, .dock) button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }

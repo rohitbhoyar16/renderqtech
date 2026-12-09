@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<script>try{var t=localStorage.getItem("rqt-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RenderQ Tech</title>
+<meta name="claude:search" content="Agency website for RenderQ Tech, a studio that designs and builds websites for businesses, communities and events. Visitors browse live client sites shown as miniature browser windows and send a project enquiry. A wand cursor lights the page, and spells cast by voice, typing or a spellbook change it, like a magical studio site. Bold black and white themes with lime green and orange.">
+<meta name="description" content="RenderQ Tech designs and builds fast, bold websites for businesses, communities and brands. One-time builds, you own the code.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%22-200%20-200%201426%201427%22%3E%3Crect%20x%3D%22-200%22%20y%3D%22-200%22%20width%3D%221426%22%20height%3D%221427%22%20rx%3D%22260%22%20fill%3D%22%230a0a0a%22/%3E%3Cg%20fill%3D%22%23b8ff2c%22%3E%3Cpath%20d%3D%22M0%200H747V173H275A103%20103%200%200%200%20172%20276V748H0V300C0%20284%206%20270%2017%20259L157%20119C164%20112%20159%20100%20149%20100H0Z%22/%3E%3Cpath%20transform%3D%22rotate%28180%20513%20513.5%29%22%20d%3D%22M0%200H747V173H275A103%20103%200%200%200%20172%20276V748H0V300C0%20284%206%20270%2017%20259L157%20119C164%20112%20159%20100%20149%20100H0Z%22/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="spells.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Manrope:wght@400;500;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* VOICE  youthful, confident studio; short plain sentences
+   IDEA   a build bench: every project is a real browser window you can pick up and open
+   PICTURE a fanned stack of browser windows drawn from the actual client sites, cycling to the front
+   COLOUR pitch black ground, lime #b8ff2c as the lead, orange #ff5a1f as the sharp accent, off-white ink
+   TYPE   Unbounded 800 for display, Manrope for text, JetBrains Mono only inside the address bars
+   LAYOUT laptop: title band left over the stack right; phone: title, stack, buttons, then sections in one column */
+:root,:root[data-theme=dark]{color-scheme:dark;--bg:#0a0a0a;--bg2:#141414;--bg3:#1d1d1d;--ink:#f4f4ee;--dim:#a8a89e;--lime:#b8ff2c;--hl:#b8ff2c;--org:#ff5a1f;--line:#2a2a2a;--line-2:rgba(255,255,255,.18);--stroke:#2e2e2e;--text:var(--ink);--muted:var(--dim);--surface:#141414;--nav-bg:rgba(10,10,10,.72);--btn-bg:#b8ff2c;--btn-fg:#0a0a0a;--accent-rgb:184,255,44;--accent-2:#b8ff2c;--chip:rgba(255,255,255,.05);--light:184,255,44;--spot-a:.13;--spot-blend:screen;--grain:.05;--grain-blend:normal;--wand-hi:#f0cfa0;--wand-wood:#b07a4a;--wand-handle:#4a2c18;--wand-ring:#b8ff2c;--tip-rgb:240,255,214;--font-display:Unbounded,Manrope,sans-serif;--font-body:Manrope,system-ui,sans-serif;--ease:cubic-bezier(.2,.8,.2,1);--radius:22px;--mx:50vw;--my:40vh;--power:0}
+:root[data-theme=light]{color-scheme:light;--bg:#ffffff;--bg2:#f3f3ee;--bg3:#e7e7df;--ink:#0a0a0a;--dim:#55554d;--hl:#4a8a00;--line:#e0e0d8;--line-2:rgba(0,0,0,.18);--stroke:#d6d6cc;--surface:#ffffff;--nav-bg:rgba(255,255,255,.78);--btn-bg:#0a0a0a;--btn-fg:#ffffff;--accent-rgb:255,90,31;--accent-2:#e04a12;--chip:rgba(0,0,0,.04);--light:255,90,31;--spot-a:.1;--spot-blend:normal;--grain:.03;--grain-blend:multiply;--wand-hi:#4a4a52;--wand-wood:#1a1a1f;--wand-handle:#000;--wand-ring:#ff5a1f;--tip-rgb:255,190,150}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased;transition:background-color .5s,color .5s}
+h1,h2,h3{font-family:Unbounded,Manrope,sans-serif;line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h2{font-size:clamp(30px,4.6vw,50px);font-weight:800}
+a{color:inherit}
+.band{padding-block:clamp(56px,8vw,112px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 24px;border-radius:999px;font:700 16px Manrope,sans-serif;text-decoration:none;border:2px solid transparent;cursor:pointer;transition:transform .15s}
+.btn:focus-visible,a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--org);outline-offset:3px}
+.b-lime{background:var(--lime);color:#0a0a0a}.b-ghost{border-color:var(--ink);color:var(--ink);background:none}.b-ghost:hover{border-color:transparent}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="rq" viewBox="0 0 1026 1027"><path fill="currentColor" d="M0 0H747V173H275A103 103 0 0 0 172 276V748H0V300C0 284 6 270 17 259L157 119C164 112 159 100 149 100H0Z"/><path fill="currentColor" transform="rotate(180 513 513.5)" d="M0 0H747V173H275A103 103 0 0 0 172 276V748H0V300C0 284 6 270 17 259L157 119C164 112 159 100 149 100H0Z"/></symbol></defs></svg>
+  <canvas id="dust" aria-hidden="true"></canvas>
+  <div class="spotlight" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+  <canvas id="patronusCanvas" aria-hidden="true"></canvas>
+  <canvas id="sparks" aria-hidden="true"></canvas>
+  <canvas id="burn" aria-hidden="true"></canvas>
+
+  <!-- Wand cursor: the tip sits exactly on the pointer -->
+  <div class="wand" id="wand" aria-hidden="true">
+    <svg class="wand__svg" viewBox="0 0 100 100">
+      <defs>
+        <linearGradient id="wandWood" x1="0" y1="-3" x2="0" y2="3" gradientUnits="userSpaceOnUse">
+          <stop offset="0" class="w-hi" />
+          <stop offset=".45" class="w-wood" />
+          <stop offset="1" class="w-handle" />
+        </linearGradient>
+      </defs>
+      <g transform="translate(6 6) rotate(45)">
+        <path d="M0 -1.3 L76 -2.8 L76 2.8 L0 1.3 Z" fill="url(#wandWood)" />
+        <path class="w-handle-fill" d="M76 -4.2 Q98 -5.4 118 -4 Q123 0 118 4 Q98 5.4 76 4.2 Z" />
+        <rect class="w-ring" x="76" y="-4.6" width="3" height="9.2" rx="1" />
+        <rect class="w-ring" x="88" y="-5" width="2" height="10" rx="1" opacity=".8" />
+        <rect class="w-ring" x="104" y="-5" width="2" height="10" rx="1" opacity=".8" />
+        <circle class="w-ring" cx="120" cy="0" r="4.6" />
+        <path d="M4 -.7 L74 -1.8" stroke="rgba(255,255,255,.35)" stroke-width=".7" stroke-linecap="round" />
+      </g>
+    </svg>
+    <span class="wand__tip"></span>
+    <span class="wand__label" id="wandLabel"></span>
+  </div>
+
+  <!-- Spell dock -->
+  <div class="dock" id="dock" aria-label="Spell controls">
+    <button class="dock__btn dock__spell" id="spellBtn" aria-pressed="false" title="Toggle the wand light">
+      <span class="dock__orb"></span><span class="dock__text" id="spellText">Say “Lumos”</span>
+    </button>
+    <button class="dock__btn dock__mic" id="micBtn" aria-pressed="false" title="Cast spells with your voice">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg>
+      <span class="dock__text" id="micText">Voice spells</span>
+    </button>
+    <button class="dock__btn dock__book" id="bookBtn" aria-expanded="false" aria-controls="spellbook" title="See all spells">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2z"/><path d="M4 21V5M8 7h7M8 11h5"/></svg>
+      <span class="dock__text">Spellbook</span>
+    </button>
+    <button class="dock__btn dock__music" id="musicBtn" aria-pressed="false" title="Turn the music on or off">
+      <span class="eq"><i></i><i></i><i></i><i></i></span>
+      <span class="dock__text" id="musicText">Music off</span>
+    </button>
+  </div>
+
+  <!-- Spellbook: filled from the SPELLS list in script.js -->
+  <div class="spellbook" id="spellbook" role="dialog" aria-label="Spellbook" hidden>
+    <div class="spellbook__head">
+      <div>
+        <h2>Spellbook</h2>
+        <p>Say it with <b>Voice spells</b> on, type it anywhere, or click one.</p>
+      </div>
+      <button class="spellbook__close" id="bookClose" aria-label="Close spellbook">✕</button>
+    </div>
+    <ul class="spellbook__list" id="spellList"></ul>
+  </div>
+  <div class="veil" id="veil" aria-hidden="true"></div>
+  <div class="flash" id="flash" aria-hidden="true"></div>
+  <div class="voice-cap" id="voiceCap" aria-live="polite"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<style>
+.nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:68px;flex-wrap:wrap;padding-inline:max(5vw,16px);max-width:none}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 18px Unbounded,sans-serif;letter-spacing:-.02em}
+.logo svg{width:30px;height:30px;color:var(--hl);flex:none}
+.logo b{color:var(--hl);font-weight:800}
+.links{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.links a{text-decoration:none;padding:10px 14px;border-radius:999px;font-weight:600;color:var(--dim)}
+.links a:hover{color:var(--ink);background:var(--bg3)}
+.links .cta{background:var(--org);color:#0a0a0a}.links .cta:hover{background:var(--lime);color:#0a0a0a}
+@media(max-width:700px){.links a:not(.cta){display:none}}
+@media(max-width:440px){.nav .wrap{gap:8px}.logo{font-size:15px;gap:8px}.logo svg{width:26px;height:26px}.links{gap:4px;flex-wrap:nowrap}.links .cta{padding:10px 12px;font-size:14px}.theme-toggle{width:40px;height:40px}}
+</style>
+<header class="nav"><div class="wrap">
+  <a class="logo" href="#top" aria-label="RenderQ Tech home">
+    <svg viewBox="0 0 1026 1027" aria-hidden="true"><use href="#rq"/></svg>
+    <span>RenderQ <b>Tech</b></span>
+  </a>
+  <nav class="links" aria-label="Main">
+    <a href="#work">Work</a><a href="#services">Services</a><a href="#process">Process</a><a href="#pricing">Pricing</a>
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to light mode"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 14.5A8 8 0 019.5 4a8 8 0 1010.5 10.5z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg></button>
+    <a class="cta" href="#contact" data-magnetic>Start a project</a>
+  </nav>
+</div></header>
+<main>
+
+<style>
+.hero{position:relative;overflow:hidden;padding-top:clamp(40px,6vw,80px);padding-bottom:clamp(40px,6vw,72px)}
+.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:44px 44px;opacity:.45;mask-image:radial-gradient(ellipse at 70% 40%,#000 20%,transparent 75%);pointer-events:none}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(40px,6.4vw,82px);font-weight:800}
+.hero h1 .hl{color:var(--hl)}
+.hero h1 .o{color:var(--org)}
+.hero p.lead{font-size:clamp(17px,1.5vw,19px);color:var(--dim);max-width:34em;margin:22px 0 30px}
+.hero .acts{display:flex;gap:12px;flex-wrap:wrap}
+.facts{display:flex;gap:28px;flex-wrap:wrap;margin-top:36px;padding-top:24px;border-top:1px solid var(--line)}
+.facts div{font-size:14px;color:var(--dim)}.facts strong{display:block;font:800 26px Unbounded,sans-serif;color:var(--ink)}
+.stack{position:relative;height:clamp(330px,40vw,470px);transform:perspective(1200px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .5s var(--ease)}.stack.is-tilting{transition:transform .08s linear}
+.stack .win{position:absolute;width:82%;transition:transform .8s cubic-bezier(.2,.8,.2,1),opacity .8s,filter .8s;box-shadow:0 30px 60px -20px #000}
+.stack .win[data-p="0"]{transform:translate(18%,22%) rotate(2deg);z-index:3}
+.stack .win[data-p="1"]{transform:translate(6%,9%) rotate(-3deg);z-index:2;filter:brightness(.7)}
+.stack .win[data-p="2"]{transform:translate(0,-2%) rotate(-7deg);z-index:1;filter:brightness(.45)}
+.tag{position:absolute;z-index:5;font:700 14px Manrope,sans-serif;padding:8px 14px;border-radius:999px;white-space:nowrap}
+.tag.t1{right:0;bottom:4%;background:var(--org);color:#0a0a0a}
+.tag.t2{left:2%;top:0;background:var(--lime);color:#0a0a0a}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.stack{height:clamp(280px,74vw,420px);order:2}.hero .txt{display:contents}.hero h1{order:1}.hero .lead{order:1}.hero .acts{order:3}.facts{order:4}}
+</style>
+<section class="band hero" id="top">
+  <div class="wrap">
+    <div class="txt">
+      <h1>Websites that <span class="hl">move</span> people to <span class="o">act.</span></h1>
+      <p class="lead">RenderQ Tech designs and builds bold, fast websites for businesses, communities and brands. Every site is hand-made from a blank page, ships on your own domain, and the code is yours.</p>
+      <div class="acts">
+        <a class="btn b-lime" href="#contact" data-magnetic data-cursor="Let's go">Get a quote →</a>
+        <a class="btn b-ghost" href="#work" data-magnetic data-cursor="Explore">See live work</a>
+      </div>
+      <div class="facts" id="facts"></div>
+    </div>
+    <div class="stack" id="stack" data-tilt aria-label="Recent client websites">
+      <span class="tag t2">Live on real domains</span>
+      <span class="tag t1">Hand-coded, no templates</span>
+    </div>
+  </div>
+</section>
+
+<style>
+.ticker{background:var(--lime);color:#0a0a0a;overflow:hidden;border-block:2px solid #0a0a0a}
+.ticker .row{display:flex;gap:40px;width:max-content;padding:16px 0;animation:slide 38s linear infinite;font:700 clamp(17px,2vw,22px) Unbounded,sans-serif;letter-spacing:-.01em}
+.ticker span{display:flex;align-items:center;gap:40px;white-space:nowrap}
+.ticker span::after{content:"";width:12px;height:12px;background:var(--org);border-radius:50%}
+@keyframes slide{to{transform:translateX(-50%)}}
+</style>
+<div class="ticker" aria-hidden="true"><div class="row" id="tick"></div></div>
+
+<style>
+.work .head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:36px}
+.work .head p{color:var(--dim);max-width:30em;margin:14px 0 0}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg2);color:var(--ink);font:600 15px Manrope,sans-serif;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:22px}
+.card{background:var(--bg2);border:1px solid var(--line);border-radius:22px;padding:14px;display:flex;flex-direction:column}
+.card:hover{border-color:var(--lime)}
+.card[hidden]{display:none}
+.card .win{box-shadow:none}
+.card .body{padding:18px 8px 6px;display:flex;flex-direction:column;flex:1}
+.card h3{font-size:21px;font-weight:700}
+.card .kind{font-size:14px;color:var(--org);font-weight:700;margin-top:6px}
+.card p{color:var(--dim);font-size:15px;margin:12px 0 16px;flex:1}
+.pills{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+.pills span{font-size:13px;padding:4px 10px;border-radius:999px;background:var(--bg3);color:var(--ink)}
+.card .go{display:flex;gap:8px;flex-wrap:wrap}
+.card .go a{flex:1 1 auto;justify-content:center;min-height:46px;padding:0 16px;font-size:15px}
+</style>
+<section class="band work" id="work">
+  <div class="wrap">
+    <div class="head">
+      <div><h2>Live work, not mockups.</h2><p>Every project below is online right now, on the client's own domain or our hosting. Open any of them and click around.</p></div>
+      <div class="chips" id="chips" role="group" aria-label="Filter projects"></div>
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<style>
+.win{border-radius:14px;overflow:hidden;background:#fff;border:1px solid #000}
+.bar{display:flex;align-items:center;gap:6px;height:30px;padding:0 10px;background:#232323}
+.bar i{width:9px;height:9px;border-radius:50%;background:#ff5f57}.bar i:nth-child(2){background:#febc2e}.bar i:nth-child(3){background:#28c840}
+.bar u{text-decoration:none;flex:1;margin-left:8px;height:18px;border-radius:6px;background:#111;color:#bdbdb4;font:500 11px/18px "JetBrains Mono",monospace;padding:0 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pg{position:relative;aspect-ratio:16/10;padding:5% 6%;overflow:hidden;display:flex;flex-direction:column}
+.pg nav{display:flex;justify-content:space-between;align-items:center;font:700 clamp(8px,1vw,11px) Manrope,sans-serif;opacity:.9}
+.pg nav em{font-style:normal;display:flex;gap:8px;opacity:.7;font-weight:500}
+.pg .h{position:relative;z-index:2;margin-top:auto;max-width:54%;font:800 clamp(14px,2.1vw,22px)/1.05 Unbounded,sans-serif;letter-spacing:-.02em}
+.pg .k{position:relative;z-index:2;display:inline-block;margin-top:10px;padding:5px 10px;border-radius:999px;font:700 clamp(8px,.9vw,10px) Manrope,sans-serif;width:max-content}
+.pg svg.m{position:absolute;right:0;bottom:0;width:48%;height:84%}
+@media(min-width:1100px){.grid.all{grid-template-columns:repeat(3,minmax(0,1fr))}.grid.all .wide{grid-column:span 2}.grid.all .wide .pg{aspect-ratio:16/6.9}.grid.all .wide .pg svg.m{width:34%}.grid.all .wide .pg .h{max-width:60%}}
+</style>
+
+<style>
+.svc{background:var(--bg2);border-block:1px solid var(--line)}
+.svc .top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:end;margin-bottom:40px}
+.svc .top p{color:var(--dim);margin:0}
+.sgrid{display:grid;isolation:isolate;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;background:var(--line);border:2px solid var(--line);border-radius:22px;overflow:hidden}
+.s{background:var(--bg);padding:28px 26px 30px}
+.s svg{width:48px;height:48px;margin-bottom:18px}
+.s h3{font-size:19px;font-weight:700;margin-bottom:10px}
+.s p{color:var(--dim);font-size:15px;margin:0}
+.s.hot{background:var(--org);color:#0a0a0a}.s.hot p{color:#2a1206}
+@media(max-width:860px){.svc .top{grid-template-columns:minmax(0,1fr)}.sgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.sgrid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band svc" id="services">
+  <div class="wrap">
+    <div class="top"><h2>What we build.</h2><p>From a one-page launch to a full business site with forms, policies and an app download page. Designed for your customers, coded for speed, and set up on your domain.</p></div>
+    <div class="sgrid">
+      <div class="s light-card"><svg viewBox="0 0 48 48"><rect x="4" y="8" width="40" height="32" rx="6" fill="none" stroke="#b8ff2c" stroke-width="3"/><path d="M4 16h40" stroke="#b8ff2c" stroke-width="3"/><rect x="10" y="22" width="16" height="12" rx="2" fill="#ff5a1f"/></svg><h3>Business websites</h3><p>Shops, restaurants, salons, gyms, exporters and service firms. Clear offer, real photos, enquiry and WhatsApp buttons.</p></div>
+      <div class="s hot light-card"><svg viewBox="0 0 48 48"><path d="M8 40 24 8l16 32" fill="none" stroke="#0a0a0a" stroke-width="3.5" stroke-linejoin="round"/><circle cx="24" cy="30" r="5" fill="#0a0a0a"/></svg><h3>Launch & landing pages</h3><p>One sharp page for a product, event or campaign, built to turn visitors into sign-ups, calls or registrations.</p></div>
+      <div class="s light-card"><svg viewBox="0 0 48 48"><circle cx="16" cy="18" r="7" fill="none" stroke="#b8ff2c" stroke-width="3"/><circle cx="32" cy="18" r="7" fill="none" stroke="#b8ff2c" stroke-width="3"/><path d="M6 40c2-8 8-11 10-11s8 3 10 11M22 40c2-8 8-11 10-11s8 3 10 11" fill="none" stroke="#ff5a1f" stroke-width="3"/></svg><h3>Community & event sites</h3><p>Tournaments, clubs and community platforms with schedules, rulebooks, registration and app store pages.</p></div>
+      <div class="s light-card"><svg viewBox="0 0 48 48"><path d="M10 18h28l-3 22H13z" fill="none" stroke="#b8ff2c" stroke-width="3" stroke-linejoin="round"/><path d="M17 18c0-6 3-10 7-10s7 4 7 10" fill="none" stroke="#ff5a1f" stroke-width="3"/></svg><h3>Storefronts & catalogues</h3><p>Collections, product pages and enquiry flows for jewellery, fashion, food and trading brands.</p></div>
+      <div class="s light-card"><svg viewBox="0 0 48 48"><rect x="6" y="10" width="36" height="24" rx="5" fill="none" stroke="#b8ff2c" stroke-width="3"/><path d="M21 17v10l9-5z" fill="#ff5a1f"/><path d="M14 40h20" stroke="#b8ff2c" stroke-width="3"/></svg><h3>Motion built in</h3><p>Hero videos, animated logos and interactive effects from our sister studio RenderQ Media, so the site feels alive.</p></div>
+      <div class="s light-card"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="17" fill="none" stroke="#b8ff2c" stroke-width="3"/><path d="M7 24h34M24 7c6 6 6 28 0 34M24 7c-6 6-6 28 0 34" fill="none" stroke="#ff5a1f" stroke-width="2.5"/></svg><h3>Domain, hosting & SEO basics</h3><p>We connect your domain, set up hosting and SSL, and add titles, previews and search basics so you can be found.</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.proc .wrap>h2{margin-bottom:40px}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;counter-reset:st}
+.step{position:relative;padding:26px 22px 28px;border-radius:22px;background:var(--bg2);border:1px solid var(--line)}
+.step b{display:grid;place-items:center;width:52px;height:52px;border-radius:16px;background:var(--lime);color:#0a0a0a;font:800 20px Unbounded,sans-serif;margin-bottom:18px}
+.step:nth-child(even) b{background:var(--org)}
+.step h3{font-size:19px;font-weight:700;margin-bottom:8px}
+.step p{margin:0;color:var(--dim);font-size:15px}
+@media(max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.steps{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band proc" id="process">
+  <div class="wrap">
+    <h2>How a site gets built.</h2>
+    <div class="steps">
+      <div class="step light-card" data-tilt><b>1</b><h3>Brief</h3><p>A short call about your business, your customers and what the site must make them do.</p></div>
+      <div class="step light-card" data-tilt><b>2</b><h3>Design</h3><p>We design the look around your brand and share a live preview link you can open on your phone.</p></div>
+      <div class="step light-card" data-tilt><b>3</b><h3>Build</h3><p>Hand-coded pages, your content and photos, forms and buttons tested on every screen size.</p></div>
+      <div class="step light-card" data-tilt><b>4</b><h3>Launch</h3><p>Connected to your domain with SSL. You get the code and a quick walkthrough of how to update it.</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.price{background:var(--lime);color:#0a0a0a}
+.price .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.price p{font-size:18px;margin:18px 0 0;max-width:32em}
+.plans{display:grid;gap:14px}
+.plan{background:#0a0a0a;color:#f4f4ee;border-radius:22px;padding:24px 26px}
+.plan.alt{background:transparent;border:2px solid #0a0a0a;color:#0a0a0a}
+.plan h3{font-size:20px;font-weight:700;margin-bottom:12px}
+.plan ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.plan li{display:flex;gap:10px;font-size:15px}
+.plan li::before{content:"";flex:none;width:9px;height:9px;margin-top:8px;border-radius:50%;background:var(--org)}
+@media(max-width:860px){.price .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band price" id="pricing">
+  <div class="wrap">
+    <div><h2>Pay once. Own it forever.</h2><p>Every website is a one-time build with a fixed quote agreed before we start. No subscriptions sneaking up on you. If you'd rather we run the site for you, add monthly care, only then is there a monthly fee.</p></div>
+    <div class="plans">
+      <div class="plan light-card" data-tilt data-tilt-soft><h3>One-time build</h3><ul><li>Custom design and hand-coded pages</li><li>Mobile-first, fast loading, SSL</li><li>Enquiry form, WhatsApp and map links</li><li>Full code handed over to you</li><li>Domain and hosting billed separately, at cost</li></ul></div>
+      <div class="plan alt light-card" data-tilt data-tilt-soft><h3>Monthly care (optional)</h3><ul><li>We host, monitor and back up the site</li><li>Content and photo updates handled for you</li><li>Small design tweaks as your business grows</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.contact .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,72px)}
+.contact .info p{color:var(--dim);margin:18px 0 28px}
+.dl{display:grid;gap:16px}
+.dl div{padding:16px 18px;border-radius:16px;background:var(--bg2);border:1px solid var(--line)}
+.dl span{display:block;font-size:13px;color:var(--dim)}
+.dl a,.dl strong{font-weight:700;font-size:17px;text-decoration:none;overflow-wrap:anywhere}
+.dl a:hover{color:var(--hl)}
+form{background:var(--bg2);border:1px solid var(--line);border-radius:24px;padding:clamp(20px,3vw,34px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+label{display:grid;gap:6px;font-size:14px;font-weight:700}
+label.full{grid-column:1/-1}
+input,select,textarea{font:16px Manrope,sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line-2);border-radius:12px;padding:12px 14px;min-height:48px;width:100%}
+textarea{min-height:120px;resize:vertical}
+input:focus,select:focus,textarea:focus{border-color:var(--lime)}
+.budget{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap;border:0;padding:0;margin:0}
+.budget legend{font-size:14px;font-weight:700;margin-bottom:6px;padding:0}
+.budget input{position:absolute;opacity:0;width:1px;height:1px;min-height:0}
+.budget label{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line-2);font-weight:600;cursor:pointer}
+.budget input:checked+label{background:var(--lime);color:#0a0a0a;border-color:var(--lime)}
+.budget input:focus-visible+label{outline:3px solid var(--org);outline-offset:2px}
+form .btn{grid-column:1/-1;justify-content:center;font-size:17px}
+.note{grid-column:1/-1;margin:0;font-size:14px;color:var(--dim);min-height:1.4em}
+.note.ok{color:var(--hl)}
+@media(max-width:860px){.contact .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){form{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band contact" id="contact">
+  <div class="wrap">
+    <div class="info">
+      <h2>Got a business that needs a <span style="color:var(--hl)">website</span>?</h2>
+      <p>Tell us what you do and what you need. We reply with ideas and a fixed quote, usually within one working day.</p>
+      <div class="dl">
+        <div class="light-card"><span>Email</span><a href="mailto:rohit@renderqtech.space">rohit@renderqtech.space</a></div>
+        <div class="light-card"><span>Studio</span><strong>Bangalore, India · working with clients worldwide</strong></div>
+        <div class="light-card"><span>Sister studio</span><a href="https://renderqmedia.com">renderqmedia.com</a></div>
+      </div>
+    </div>
+    <form id="f" class="light-card" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
+      <input type="hidden" name="form-name" value="contact"><p hidden><label>Leave empty<input name="bot-field"></label></p>
+      <label>Your name<input id="fn" name="name" autocomplete="name" required></label>
+      <label>Business name<input id="fb" name="business" autocomplete="organization"></label>
+      <label>Email<input id="fe" name="email" type="email" autocomplete="email" required></label>
+      <label>Phone / WhatsApp<input id="fp" name="phone" type="tel" autocomplete="tel"></label>
+      <label class="full">What do you need?
+        <select id="ft" name="type"><option>Business website</option><option>Landing page</option><option>Community or event site</option><option>Online store / catalogue</option><option>Redesign of an existing site</option><option>Something else</option></select>
+      </label>
+      <fieldset class="budget"><legend>Do you have a domain yet?</legend>
+        <input type="radio" name="domain" id="d1" value="Yes, I have one" checked><label for="d1">Yes, I have one</label>
+        <input type="radio" name="domain" id="d2" value="No, help me get one"><label for="d2">No, help me get one</label>
+        <input type="radio" name="domain" id="d3" value="Not sure"><label for="d3">Not sure</label>
+      </fieldset>
+      <label class="full">Tell us about it<textarea id="fm" name="message" placeholder="What your business does, pages you want, sites you like, deadline…"></textarea></label>
+      <button class="btn b-lime" type="submit" data-magnetic data-cursor="Send">Send enquiry →</button>
+      <p class="note" id="note" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<style>
+footer{border-top:1px solid var(--line);padding:40px max(5vw,16px) 48px}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+footer p{margin:0;color:var(--dim);font-size:14px}
+footer nav{display:flex;gap:18px;flex-wrap:wrap}
+footer nav a{color:var(--dim);text-decoration:none;font-size:14px;font-weight:600}
+footer nav a:hover{color:var(--hl)}
+.big{font:800 clamp(30px,8vw,112px)/.95 Unbounded,sans-serif;letter-spacing:-.04em;color:var(--bg2);-webkit-text-stroke:1.5px var(--stroke);margin:0 auto 30px;max-width:1240px;white-space:nowrap;overflow:hidden}
+.big span{-webkit-text-stroke:0;color:var(--hl)}
+</style>
+<footer class="footer">
+  <div class="big" aria-hidden="true">renderq<span>tech</span>.space</div>
+  <div class="wrap">
+    <a class="logo" href="#top"><svg viewBox="0 0 1026 1027" aria-hidden="true"><use href="#rq"/></svg><span>RenderQ <b>Tech</b></span></a>
+    <nav aria-label="Footer"><a href="#work">Work</a><a href="#services">Services</a><a href="#pricing">Pricing</a><a href="#contact">Contact</a><a href="https://renderqmedia.com">RenderQ Media</a></nav>
+    <p>© <span id="yr">2026</span> RenderQ Media Pvt Ltd. Websites by RenderQ Tech.</p>
+  </div>
+</footer>
+
+<script>
+{
+const P=[
+ {n:"RenderQ Media",url:"renderqmedia.com",live:"https://renderqmedia.com",cat:"Business",kind:"Motion graphics studio",d:"Studio site with voice-activated spell commands, a magic-wand cursor, interactive particles and an AI chat assistant called Q.",t:["Voice commands","AI chat","Particles"],bg:"#1a3bd1",ink:"#ffffff",acc:"#ffffff",h:"Motion that casts a spell",m:"spark"},
+ {n:"Mahanubhav Sangam",url:"mahanubhavsangam.in",live:"https://mahanubhavsangam.in",cat:"Community",kind:"Community matrimony platform",d:"Site for a community-only matrimony app: app download, how it works, plus the privacy, child-safety and account-deletion pages app stores require.",t:["App launch","Policy pages","Custom domain"],bg:"#fbf5e7",ink:"#4e0b12",acc:"#7a1220",h:"Find a partner who shares your path",m:"rings"},
+ {n:"TrueLeaf International",url:"trueleafinternational.netlify.app",live:"https://trueleafinternational.netlify.app",cat:"Business",kind:"Export & trading house",d:"Export firm site built like a cargo manifest: values as shipping containers, a process stepper, product categories and an inquiry builder.",t:["B2B","Inquiry builder","Illustration"],bg:"#0f4d2e",ink:"#ffffff",acc:"#f2a516",h:"From India to the world",m:"ship"},
+ {n:"Catalyst Youth Commune",url:"catalystyouthcommune.netlify.app",live:"https://catalystyouthcommune.netlify.app",cat:"Community",kind:"Youth sports & gaming community",d:"Home for turf tournaments and gaming nights, with Turf Royale registration, events and a downloadable rulebook.",t:["Events","Registration","Light & dark"],bg:"#19191b",ink:"#f3ede1",acc:"#e6a94a",h:"We play. We build. We show up.",m:"turf"},
+ {n:"BrandRush",url:"brandrush.netlify.app",live:"https://brandrush.netlify.app",cat:"Campaign",kind:"Street brand-building show",d:"Launch page for a format where strangers build a brand in 60 minutes: how it works, the rules, a leaderboard and FAQ.",t:["Campaign","Leaderboard","Bold type"],bg:"#141414",ink:"#f7f5ef",acc:"#ff5a1f",h:"Build a brand in 60 minutes",m:"stripes"},
+ {n:"Fine Jewellery Storefront",url:"jewellerybrand001.netlify.app",live:"https://jewellerybrand001.netlify.app",cat:"Concept",kind:"Luxury storefront concept",d:"Ready-to-brand jewellery store with a video hero, collections, bridal, craft and authenticity sections and bespoke enquiries.",t:["Video hero","Collections","Template"],bg:"#16120d",ink:"#f6efe2",acc:"#c9a15a",h:"Crafted to be inherited.",m:"gem"}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const motif=(m,a,i)=>{
+ const S=`<svg class="m" viewBox="0 0 200 160" preserveAspectRatio="xMaxYMax meet" aria-hidden="true">`;
+ if(m==="ship")return S+`<path d="M10 140 Q100 120 200 140" stroke="${a}" stroke-dasharray="6 6" fill="none" stroke-width="2"/><path d="M40 112h150l-18 24H58z" fill="${a}"/><rect x="62" y="84" width="34" height="28" fill="#fff" opacity=".9"/><rect x="100" y="84" width="34" height="28" fill="${a}" opacity=".75"/><rect x="138" y="84" width="34" height="28" fill="#fff" opacity=".6"/><rect x="82" y="56" width="34" height="28" fill="${a}"/><rect x="120" y="56" width="34" height="28" fill="#fff" opacity=".85"/></svg>`;
+ if(m==="rings")return S+`<circle cx="110" cy="90" r="40" fill="none" stroke="${a}" stroke-width="10"/><circle cx="150" cy="90" r="40" fill="none" stroke="#b7862f" stroke-width="10"/><circle cx="130" cy="44" r="6" fill="#b7862f"/></svg>`;
+ if(m==="turf")return S+`<rect x="40" y="40" width="150" height="110" rx="6" fill="#2a2b30"/><rect x="40" y="40" width="150" height="110" rx="6" fill="none" stroke="${a}" stroke-width="3"/><path d="M115 40v110" stroke="${a}" stroke-width="2"/><circle cx="115" cy="95" r="20" fill="none" stroke="${a}" stroke-width="2"/><circle cx="150" cy="70" r="8" fill="#f3ede1"/></svg>`;
+ if(m==="stripes")return S+`<defs><pattern id="hz${i}" width="20" height="20" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="10" height="20" fill="#ffcc00"/><rect x="10" width="10" height="20" fill="#141414"/></pattern></defs><rect x="0" y="136" width="200" height="24" fill="url(#hz${i})"/><circle cx="140" cy="72" r="46" fill="${a}"/><circle cx="140" cy="72" r="34" fill="#141414"/><path d="M140 72V48M140 72l16 10" stroke="#f7f5ef" stroke-width="6" stroke-linecap="round"/></svg>`;
+ if(m==="gem")return S+`<path d="M90 60h80l22 26-62 64-62-64z" fill="${a}"/><path d="M90 60l20 26h40l20-26M68 86h124M110 86l20 64 20-64" fill="none" stroke="#16120d" stroke-width="2" opacity=".55"/></svg>`;
+ if(m==="film")return S+`<rect x="30" y="40" width="80" height="110" rx="6" fill="#2b2b2b"/><rect x="118" y="40" width="80" height="110" rx="6" fill="#333"/><rect x="30" y="40" width="80" height="110" rx="6" fill="none" stroke="${a}" stroke-width="3"/><path d="M62 82v26l22-13z" fill="${a}"/><rect x="118" y="134" width="50" height="5" fill="${a}"/></svg>`;
+ return S+`<g fill="${a}"><path d="M130 20l8 24 24 8-24 8-8 24-8-24-24-8 24-8z"/><circle cx="70" cy="110" r="5"/><circle cx="175" cy="120" r="4"/><circle cx="100" cy="140" r="3"/></g><path d="M40 150L150 70" stroke="#ffffff" stroke-width="7" stroke-linecap="round"/><circle cx="150" cy="70" r="7" fill="#b8ff2c"/></svg>`;
+};
+const win=(p,i)=>`<div class="win"><div class="bar"><i></i><i></i><i></i><u>${esc(p.url)}</u></div><div class="pg" style="background:${p.bg};color:${p.ink}"><nav><span>${esc(p.n)}</span><em><span>About</span><span>Work</span><span>Contact</span></em></nav>${motif(p.m,p.acc,i)}<div class="h">${esc(p.h)}</div><span class="k" style="background:${p.acc};color:${p.bg}">Get started →</span></div></div>`;
+
+document.getElementById('facts').innerHTML=[[P.length,"sites live online"],[P.filter(p=>!p.live.includes('netlify.app')).length,"on custom domains"],["100%","hand-coded"]].map(([a,b])=>`<div><strong>${a}</strong>${b}</div>`).join('');
+
+const st=document.getElementById('stack');
+const front=[2,1,0].map(k=>P[k]);
+front.forEach((p,i)=>{const d=document.createElement('div');d.innerHTML=win(p,'s'+i);const w=d.firstChild;w.dataset.p=String(i);st.appendChild(w)});
+const ws=[...st.querySelectorAll('.win')];
+let tm=setInterval(()=>{ws.forEach(w=>{w.dataset.p=String((+w.dataset.p+1)%3)})},3400);
+st.addEventListener('mouseenter',()=>clearInterval(tm));
+st.addEventListener('mouseleave',()=>{clearInterval(tm);tm=setInterval(()=>{ws.forEach(w=>{w.dataset.p=String((+w.dataset.p+1)%3)})},3400)});
+
+const words=["Business websites","Landing pages","Community platforms","Storefronts","Event sites","App launch pages","Redesigns","Motion & video"];
+document.getElementById('tick').innerHTML=[...words,...words].map(w=>`<span>${w}</span>`).join('');
+
+const cats=["All",...new Set(P.map(p=>p.cat))];
+let cur="All";
+const chips=document.getElementById('chips'),grid=document.getElementById('grid');
+grid.innerHTML=P.map((p,i)=>`<article class="card light-card" data-tilt data-tilt-soft data-cat="${esc(p.cat)}">${win(p,i)}<div class="body"><h3>${esc(p.n)}</h3><div class="kind">${esc(p.kind)}</div><p>${esc(p.d)}</p><div class="pills">${p.t.map(t=>`<span>${esc(t)}</span>`).join('')}</div><div class="go"><a class="btn b-lime" href="${p.live}" target="_blank" rel="noopener" data-magnetic data-cursor="Visit">Visit live site ↗</a></div></div></article>`).join('');
+const filter=c=>{
+ cur=c;
+ chips.innerHTML=cats.map(c=>`<button class="chip" type="button" aria-pressed="${c===cur}" data-c="${c}">${c}</button>`).join('');
+ grid.querySelectorAll('.card').forEach(el=>{el.hidden=!(cur==="All"||el.dataset.cat===cur)});
+};
+chips.addEventListener('click',e=>{const b=e.target.closest('.chip');if(b)filter(b.dataset.c)});
+filter("All");
+window.RQT_showAll=()=>filter("All");
+
+/* Contact form: on the live site (Netlify) it posts to Netlify Forms, which emails rohit@renderqtech.space.
+   Anywhere else it opens the visitor's email app addressed to rohit@renderqtech.space. */
+const TO='rohit@renderqtech.space';
+const f=document.getElementById('f'),note=document.getElementById('note');
+const onNetlify=/(^|\.)renderqtech\.space$|\.netlify\.app$/.test(location.hostname);
+f.addEventListener('submit',async e=>{
+ e.preventDefault();
+ const v=id=>document.getElementById(id).value.trim();
+ if(!v('fn')||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v('fe'))){note.className='note';note.textContent='Please add your name and a valid email so we can reply.';return}
+ const dom=f.querySelector('input[name=domain]:checked').value;
+ const mail=()=>{
+  const body=`Name: ${v('fn')}\nBusiness: ${v('fb')}\nEmail: ${v('fe')}\nPhone: ${v('fp')}\nNeed: ${v('ft')}\nDomain: ${dom}\n\n${v('fm')}`;
+  location.href=`mailto:${TO}?subject=${encodeURIComponent('Website enquiry: '+(v('fb')||v('fn')))}&body=${encodeURIComponent(body)}`;
+  note.className='note ok';note.textContent=`Your email app should open with the enquiry filled in. If it doesn't, write to ${TO}.`;
+ };
+ if(!onNetlify){mail();return}
+ const btn=f.querySelector('button[type=submit]');btn.disabled=true;note.className='note';note.textContent='Sending…';
+ try{
+  const r=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(f)).toString()});
+  if(!r.ok)throw new Error(r.status);
+  f.reset();note.className='note ok';note.textContent='Thanks! Your enquiry reached Rohit. Expect a reply within one working day.';
+ }catch(err){mail()}
+ finally{btn.disabled=false}
+});
+document.getElementById('yr').textContent=new Date().getFullYear();
+}
+</script>
+<script src="spells.js"></script>
+</body>
+</html>
