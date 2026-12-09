@@ -218,7 +218,7 @@ a{color:inherit}
 .pg .h{position:relative;z-index:2;margin-top:auto;max-width:54%;font:800 clamp(14px,2.1vw,22px)/1.05 Unbounded,sans-serif;letter-spacing:-.02em}
 .pg .k{position:relative;z-index:2;display:inline-block;margin-top:10px;padding:5px 10px;border-radius:999px;font:700 clamp(8px,.9vw,10px) Manrope,sans-serif;width:max-content}
 .pg svg.m{position:absolute;right:0;bottom:0;width:48%;height:84%}
-@media(min-width:1100px){.grid.all{grid-template-columns:repeat(3,minmax(0,1fr))}.grid.all .wide{grid-column:span 2}.grid.all .wide .pg{aspect-ratio:16/6.9}.grid.all .wide .pg svg.m{width:34%}.grid.all .wide .pg .h{max-width:60%}}
+@media(min-width:1100px){.grid.all{grid-template-columns:repeat(3,minmax(0,1fr))}.grid.all .wide{grid-column:span 2}.grid.all .wide .pg{aspect-ratio:16/4.7}.grid.all .wide .pg svg.m{width:34%}.grid.all .wide .pg .h{max-width:60%}}
 </style>
 
 <style>
@@ -381,7 +381,8 @@ const P=[
  {n:"TrueLeaf International",url:"trueleafinternational.netlify.app",live:"https://trueleafinternational.netlify.app",cat:"Business",kind:"Export & trading house",d:"Export firm site built like a cargo manifest: values as shipping containers, a process stepper, product categories and an inquiry builder.",t:["B2B","Inquiry builder","Illustration"],bg:"#0f4d2e",ink:"#ffffff",acc:"#f2a516",h:"From India to the world",m:"ship"},
  {n:"Catalyst Youth Commune",url:"catalystyouthcommune.netlify.app",live:"https://catalystyouthcommune.netlify.app",cat:"Community",kind:"Youth sports & gaming community",d:"Home for turf tournaments and gaming nights, with Turf Royale registration, events and a downloadable rulebook.",t:["Events","Registration","Light & dark"],bg:"#19191b",ink:"#f3ede1",acc:"#e6a94a",h:"We play. We build. We show up.",m:"turf"},
  {n:"BrandRush",url:"brandrush.netlify.app",live:"https://brandrush.netlify.app",cat:"Campaign",kind:"Street brand-building show",d:"Launch page for a format where strangers build a brand in 60 minutes: how it works, the rules, a leaderboard and FAQ.",t:["Campaign","Leaderboard","Bold type"],bg:"#141414",ink:"#f7f5ef",acc:"#ff5a1f",h:"Build a brand in 60 minutes",m:"stripes"},
- {n:"Fine Jewellery Storefront",url:"jewellerybrand001.netlify.app",live:"https://jewellerybrand001.netlify.app",cat:"Concept",kind:"Luxury storefront concept",d:"Ready-to-brand jewellery store with a video hero, collections, bridal, craft and authenticity sections and bespoke enquiries.",t:["Video hero","Collections","Template"],bg:"#16120d",ink:"#f6efe2",acc:"#c9a15a",h:"Crafted to be inherited.",m:"gem"}
+ {n:"Fine Jewellery Storefront",url:"jewellerybrand001.netlify.app",live:"https://jewellerybrand001.netlify.app",cat:"Concept",kind:"Luxury storefront concept",d:"Ready-to-brand jewellery store with a video hero, collections, bridal, craft and authenticity sections and bespoke enquiries.",t:["Video hero","Collections","Template"],bg:"#16120d",ink:"#f6efe2",acc:"#c9a15a",h:"Crafted to be inherited.",m:"gem"},
+ {n:"Maison Elara",url:"jewellerybrand002.netlify.app",live:"https://jewellerybrand002.netlify.app",cat:"Concept",kind:"Fine jewellery e-commerce concept",d:"Luxury jewellery store with a cinematic hero, filterable collections with quick view, product pages, a working bag and wishlist, and client-care pages.",t:["E-commerce","Bag & wishlist","Filters"],bg:"#fbf9f4",ink:"#123d2c",acc:"#b8913a",h:"Elegance that speaks without words.",m:"gem"}
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const motif=(m,a,i)=>{
@@ -412,9 +413,10 @@ document.getElementById('tick').innerHTML=[...words,...words].map(w=>`<span>${w}
 const cats=["All",...new Set(P.map(p=>p.cat))];
 let cur="All";
 const chips=document.getElementById('chips'),grid=document.getElementById('grid');
-grid.innerHTML=P.map((p,i)=>`<article class="card light-card" data-tilt data-tilt-soft data-cat="${esc(p.cat)}">${win(p,i)}<div class="body"><h3>${esc(p.n)}</h3><div class="kind">${esc(p.kind)}</div><p>${esc(p.d)}</p><div class="pills">${p.t.map(t=>`<span>${esc(t)}</span>`).join('')}</div><div class="go"><a class="btn b-lime" href="${p.live}" target="_blank" rel="noopener" data-magnetic data-cursor="Visit">Visit live site ↗</a></div></div></article>`).join('');
+grid.innerHTML=P.map((p,i)=>`<article class="card light-card${(i===0||i===P.length-1)?' wide':''}" data-tilt data-tilt-soft data-cat="${esc(p.cat)}">${win(p,i)}<div class="body"><h3>${esc(p.n)}</h3><div class="kind">${esc(p.kind)}</div><p>${esc(p.d)}</p><div class="pills">${p.t.map(t=>`<span>${esc(t)}</span>`).join('')}</div><div class="go"><a class="btn b-lime" href="${p.live}" target="_blank" rel="noopener" data-magnetic data-cursor="Visit">Visit live site ↗</a></div></div></article>`).join('');
 const filter=c=>{
  cur=c;
+ grid.classList.toggle('all',cur==="All");
  chips.innerHTML=cats.map(c=>`<button class="chip" type="button" aria-pressed="${c===cur}" data-c="${c}">${c}</button>`).join('');
  grid.querySelectorAll('.card').forEach(el=>{el.hidden=!(cur==="All"||el.dataset.cat===cur)});
 };
