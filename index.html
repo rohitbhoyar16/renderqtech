@@ -40,6 +40,7 @@ a{color:inherit}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="so-li" viewBox="0 0 24 24"><g fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.1c0-1.22-.02-2.78-1.7-2.78-1.7 0-1.96 1.33-1.96 2.7V21h-4z"/></g></symbol><symbol id="so-x" viewBox="0 0 24 24"><g fill="currentColor"><path d="M17.75 3h3.07l-6.7 7.66L22 21h-6.17l-4.83-6.32L5.47 21H2.4l7.17-8.2L2 3h6.33l4.37 5.77zm-1.08 16.2h1.7L7.4 4.73H5.58z"/></g></symbol><symbol id="so-ig" viewBox="0 0 24 24"><g fill="currentColor"><path d="M12 2.2c3.2 0 3.58 0 4.85.07 3.25.15 4.77 1.69 4.92 4.92.06 1.27.07 1.65.07 4.85s0 3.58-.07 4.85c-.15 3.23-1.66 4.77-4.92 4.92-1.27.06-1.65.07-4.85.07s-3.58 0-4.85-.07c-3.26-.15-4.77-1.7-4.92-4.92C2.17 15.58 2.16 15.2 2.16 12s0-3.58.07-4.85C2.38 3.92 3.9 2.38 7.15 2.23 8.42 2.17 8.8 2.16 12 2.16zM12 0C8.74 0 8.33 0 7.05.07 2.7.27.27 2.69.07 7.05 0 8.33 0 8.74 0 12s0 3.67.07 4.95c.2 4.36 2.62 6.78 6.98 6.98C8.33 24 8.74 24 12 24s3.67 0 4.95-.07c4.35-.2 6.78-2.62 6.98-6.98.06-1.28.07-1.69.07-4.95s0-3.67-.07-4.95c-.2-4.35-2.62-6.78-6.98-6.98C15.67 0 15.26 0 12 0zm0 5.84a6.16 6.16 0 1 0 0 12.32 6.16 6.16 0 0 0 0-12.32zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-11.85a1.44 1.44 0 1 0 0 2.88 1.44 1.44 0 0 0 0-2.88z"/></g></symbol><symbol id="so-yt" viewBox="0 0 24 24"><g fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.2 3.6z"/></g></symbol><symbol id="so-fb" viewBox="0 0 24 24"><g fill="currentColor"><path d="M24 12.07C24 5.4 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.04V9.41c0-3.02 1.8-4.7 4.54-4.7 1.31 0 2.68.24 2.68.24v2.97h-1.5c-1.5 0-1.96.93-1.96 1.89v2.26h3.33l-.53 3.49h-2.8V24C19.62 23.1 24 18.1 24 12.07z"/></g></symbol></defs></svg>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="rq" viewBox="0 0 1026 1027"><path fill="currentColor" d="M0 0H747V173H275A103 103 0 0 0 172 276V748H0V300C0 284 6 270 17 259L157 119C164 112 159 100 149 100H0Z"/><path fill="currentColor" transform="rotate(180 513 513.5)" d="M0 0H747V173H275A103 103 0 0 0 172 276V748H0V300C0 284 6 270 17 259L157 119C164 112 159 100 149 100H0Z"/></symbol></defs></svg>
   <canvas id="dust" aria-hidden="true"></canvas>
   <div class="spotlight" aria-hidden="true"></div>
@@ -324,6 +325,14 @@ form .btn{grid-column:1/-1;justify-content:center;font-size:17px}
 @media(max-width:860px){.contact .wrap{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:520px){form{grid-template-columns:minmax(0,1fr)}}
 </style>
+<style>
+.socials{list-style:none;margin:0;padding:0;display:flex;gap:10px;flex-wrap:wrap}
+.socials a{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:999px;border:1.5px solid var(--line-2);color:var(--ink);text-decoration:none;transition:transform .15s,background-color .2s,color .2s,border-color .2s}
+.socials svg{width:18px;height:18px}
+.socials a:hover{background:var(--lime);border-color:var(--lime);color:#0a0a0a;transform:translateY(-2px)}
+.dl .socials{margin-top:10px}
+footer .socials a{width:40px;height:40px}
+</style>
 <section class="band contact" id="contact">
   <div class="wrap">
     <div class="info">
@@ -333,6 +342,7 @@ form .btn{grid-column:1/-1;justify-content:center;font-size:17px}
         <div class="light-card"><span>Email</span><a href="mailto:rohit@renderqtech.space">rohit@renderqtech.space</a></div>
         <div class="light-card"><span>Studio</span><strong>Bangalore, India · working with clients worldwide</strong></div>
         <div class="light-card"><span>Sister studio</span><a href="https://renderqmedia.com">renderqmedia.com</a></div>
+        <div class="light-card"><span>Follow RenderQ</span><ul class="socials in-contact" aria-label="RenderQ on social media"><li><a href="https://www.linkedin.com/company/renderq-media-private-limited/" target="_blank" rel="noopener noreferrer" aria-label="RenderQ on LinkedIn (opens in a new tab)" title="LinkedIn" data-magnetic><svg aria-hidden="true"><use href="#so-li"/></svg></a></li><li><a href="https://x.com/renderqmedia" target="_blank" rel="noopener noreferrer" aria-label="RenderQ on X (opens in a new tab)" title="X" data-magnetic><svg aria-hidden="true"><use href="#so-x"/></svg></a></li><li><a href="https://www.instagram.com/renderqmedia/" target="_blank" rel="noopener noreferrer" aria-label="RenderQ on Instagram (opens in a new tab)" title="Instagram" data-magnetic><svg aria-hidden="true"><use href="#so-ig"/></svg></a></li><li><a href="https://www.youtube.com/@renderqmedia" target="_blank" rel="noopener noreferrer" aria-label="RenderQ on YouTube (opens in a new tab)" title="YouTube" data-magnetic><svg aria-hidden="true"><use href="#so-yt"/></svg></a></li><li><a href="https://www.facebook.com/profile.php?id=61565653007105" target="_blank" rel="noopener noreferrer" aria-label="RenderQ on Facebook (opens in a new tab)" title="Facebook" data-magnetic><svg aria-hidden="true"><use href="#so-fb"/></svg></a></li></ul></div>
       </div>
     </div>
     <form id="f" class="light-card" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
@@ -373,6 +383,7 @@ footer nav a:hover{color:var(--hl)}
   <div class="wrap">
     <a class="logo" href="#top"><svg viewBox="0 0 1026 1027" aria-hidden="true"><use href="#rq"/></svg><span>RenderQ <b>Tech</b></span></a>
     <nav aria-label="Footer"><a href="#work">Work</a><a href="#services">Services</a><a href="#pricing">Pricing</a><a href="#contact">Contact</a><a href="https://renderqmedia.com">RenderQ Media</a></nav>
+    <ul class="socials in-footer" aria-label="RenderQ on social media"><li><a href="https://www.linkedin.com/company/renderq-media-private-limited/" target="_blank" rel="noopener noreferrer" aria-label="RenderQ on LinkedIn (opens in a new tab)" title="LinkedIn" data-magnetic><svg aria-hidden="true"><use href="#so-li"/></svg></a></li><li><a href="https://x.com/renderqmedia" target="_blank" rel="noopener noreferrer" aria-label="RenderQ on X (opens in a new tab)" title="X" data-magnetic><svg aria-hidden="true"><use href="#so-x"/></svg></a></li><li><a href="https://www.instagram.com/renderqmedia/" target="_blank" rel="noopener noreferrer" aria-label="RenderQ on Instagram (opens in a new tab)" title="Instagram" data-magnetic><svg aria-hidden="true"><use href="#so-ig"/></svg></a></li><li><a href="https://www.youtube.com/@renderqmedia" target="_blank" rel="noopener noreferrer" aria-label="RenderQ on YouTube (opens in a new tab)" title="YouTube" data-magnetic><svg aria-hidden="true"><use href="#so-yt"/></svg></a></li><li><a href="https://www.facebook.com/profile.php?id=61565653007105" target="_blank" rel="noopener noreferrer" aria-label="RenderQ on Facebook (opens in a new tab)" title="Facebook" data-magnetic><svg aria-hidden="true"><use href="#so-fb"/></svg></a></li></ul>
     <p>© <span id="yr">2026</span> RenderQ Media Pvt Ltd. Websites by RenderQ Tech.</p>
   </div>
 </footer>
